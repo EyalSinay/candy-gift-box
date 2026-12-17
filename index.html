@@ -32,7 +32,8 @@ body{font-family:Rubik,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .c img{display:block;vertical-align:middle;max-width:100%;height:auto}
 .anim{display:block;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
 .nav{position:fixed;bottom:14px;left:14px;display:flex;align-items:center;gap:6px;z-index:5;direction:ltr;font:13px/1 system-ui,sans-serif;color:#fff}
-.nav button{width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.nav button{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.nav button[hidden]{display:none}
 .nav button:disabled{opacity:.3;cursor:default}
 .nav span{background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
 </style>
@@ -417,7 +418,7 @@ const E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function K(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i];return a[1]+(b[1]-a[1])*E((t-a[0])/(b[0]-a[0]))}return k[k.length-1][1]}
 function loop(T,fn,still){const s=performance.now();fn(still);(function f(n){fn(((n-s)/1000)%T);requestAnimationFrame(f)})(s)}
 
-const BD='M528 212 L572 212 L600 240 L600 584 L572 612 L528 612 L500 584 L500 240 Z';
+const BD='M538 212 L562 212 L600 250 L600 574 L562 612 L538 612 L500 574 L500 250 Z';
 const cpd=S('clipPath',{id:'b'},S('defs',{}));S('path',{d:BD},cpd);
 S('path',{d:BD,fill:PK,stroke:'#B9A08F','stroke-width':2.5,'stroke-linejoin':'round'});
 S('path',{d:'M500 312 L600 312 M500 512 L600 512',stroke:'#C9AFA3','stroke-width':3});
@@ -425,8 +426,8 @@ S('path',{d:'M500 312 L600 312 M500 512 L600 512',stroke:'#C9AFA3','stroke-width
 const N=[[500,212,1,1],[600,212,-1,1],[500,612,1,-1],[600,612,-1,-1]];
 const pc=[],cl=[];
 N.forEach(([x,y,s,v])=>{
- pc.push(S('path',{d:'M'+x+' '+y+' L'+(x+28*s)+' '+y+' L'+x+' '+(y+28*v)+' Z',fill:PK,stroke:'#B9A08F','stroke-width':2.5,'stroke-linejoin':'round'}));
- cl.push(S('path',{d:'M'+(x+38*s)+' '+(y-10*v)+' L'+(x-10*s)+' '+(y+38*v),fill:'none',stroke:OR,'stroke-width':5,'stroke-dasharray':'2 11','stroke-linecap':'round'}));
+ pc.push(S('path',{d:'M'+x+' '+y+' L'+(x+38*s)+' '+y+' L'+x+' '+(y+38*v)+' Z',fill:PK,stroke:'#B9A08F','stroke-width':2.5,'stroke-linejoin':'round'}));
+ cl.push(S('path',{d:'M'+(x+48*s)+' '+(y-10*v)+' L'+(x-10*s)+' '+(y+48*v),fill:'none',stroke:OR,'stroke-width':5,'stroke-dasharray':'2 11','stroke-linecap':'round'}));
 });
 const sc=S('g',{}),b1=S('g',{},sc),b2=S('g',{},sc);
 S('path',{d:'M-4 -5 L76 -2 Q80 0 76 2 L-4 5Z',fill:'#8A94A6'},b1);S('path',{d:'M0 0 L-22 14',stroke:OR,'stroke-width':7,'stroke-linecap':'round'},b1);S('circle',{cx:-32,cy:20,r:13,fill:'none',stroke:OR,'stroke-width':7},b1);
@@ -437,9 +438,9 @@ loop(10,t=>{
  N.forEach(([x,y,s,v],i)=>{const b=.6+i*1.8;
   cl[i].style.opacity=K(t,[[b,0],[b+.2,1],[b+1.3,1],[b+1.5,0]]);
   const f=K(t,[[b+1.25,0],[b+1.85,1]]);
-  pc[i].setAttribute('transform','translate('+(-24*s*f)+' '+(90*f)+') rotate('+(-45*s*f)+' '+(x+9*s)+' '+(y+9*v)+')');pc[i].style.opacity=1-f;
+  pc[i].setAttribute('transform','translate('+(-24*s*f)+' '+(90*f)+') rotate('+(-45*s*f)+' '+(x+12*s)+' '+(y+12*v)+')');pc[i].style.opacity=1-f;
   if(t>=b&amp;&amp;t<b+1.5){const u=Math.max(0,Math.min((t-b-.25)/1,1));
-   sx=(x+38*s)-48*s*u;sy=(y-10*v)+48*v*u;ang=Math.atan2(v,-s)*180/Math.PI;ph=u;so=K(t,[[b,0],[b+.2,1],[b+1.25,1],[b+1.5,0]])}
+   sx=(x+48*s)-58*s*u;sy=(y-10*v)+58*v*u;ang=Math.atan2(v,-s)*180/Math.PI;ph=u;so=K(t,[[b,0],[b+.2,1],[b+1.25,1],[b+1.5,0]])}
  });
  const a=4+10*Math.abs(Math.sin(ph*Math.PI*4));b1.setAttribute('transform','rotate('+(-a)+')');b2.setAttribute('transform','rotate('+a+')');
  sc.setAttribute('transform','translate('+sx+' '+sy+') rotate('+ang+') scale(.85) translate(-70 0)');sc.style.opacity=so;
@@ -572,7 +573,7 @@ loop(11,t=>{
 <section class="s" aria-roledescription="slide" aria-label="המתנה מוכנה"><div class="f"><div class="c" style="width: 1920px; height: 1080px; position: relative; background: rgb(46, 31, 58); overflow: clip; contain: paint;"><div style="position: absolute; left: 230px; width: 360px; top: 156px; height: 768px; box-sizing: border-box;"><img alt="הסוכרייה המוגמרת עם שני פפיונים סגולים וניצוצות זהב" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iNjQwIiB2aWV3Qm94PSIwIDAgMzAwIDY0MCI+CjxwYXRoIGQ9Ik04MCAyMCBMMTEwIDIgTDIzMCAyIEwyMDAgMjAgWiIgZmlsbD0iI0Q5OEZBMiIgc3Ryb2tlPSIjRTlCN0M0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTIwMCAyMCBMMjMwIDIgTDE2OCA5NCBMMTU2IDEwMCBaIE0xNTYgMTAwIEwxNjggOTQgTDIzMCAxNjIgTDIwMCAxODAgWiBNMjAwIDE4MCBMMjMwIDE2MiBMMjMwIDQ0MiBMMjAwIDQ2MCBaIE0yMDAgNDYwIEwyMzAgNDQyIEwxNjggNTM0IEwxNTYgNTQwIFogTTE1NiA1NDAgTDE2OCA1MzQgTDIzMCA2MDIgTDIwMCA2MjAgWiIgZmlsbD0iI0Y1QzlENCIgc3Ryb2tlPSIjRTlCN0M0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTgwIDIwIEwyMDAgMjAgTDE1NiAxMDAgTDIwMCAxODAgTDIwMCA0NjAgTDE1NiA1NDAgTDIwMCA2MjAgTDgwIDYyMCBMMTI0IDU0MCBMODAgNDYwIEw4MCAxODAgTDEyNCAxMDAgWiIgZmlsbD0iI0ZGRTFFOCIgc3Ryb2tlPSIjRTlCN0M0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0iI0UwMzE1QiI+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMCAyMDUpIiBkPSJNMCA5Qy0xNy0zLTExLTE1IDAtN0MxMS0xNSAxNy0zIDAgOVoiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2IDIzNSkiIGQ9Ik0wIDlDLTE3LTMtMTEtMTUgMC03QzExLTE1IDE3LTMgMCA5WiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAgMjkwKSIgZD0iTTAgOUMtMTctMy0xMS0xNSAwLTdDMTEtMTUgMTctMyAwIDlaIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4MCAzMzUpIiBkPSJNMCA5Qy0xNy0zLTExLTE1IDAtN0MxMS0xNSAxNy0zIDAgOVoiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAyIDM3MikiIGQ9Ik0wIDlDLTE3LTMtMTEtMTUgMC03QzExLTE1IDE3LTMgMCA5WiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjAgNDEwKSIgZD0iTTAgOUMtMTctMy0xMS0xNSAwLTdDMTEtMTUgMTctMyAwIDlaIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOCA0NTUpIiBkPSJNMCA5Qy0xNy0zLTExLTE1IDAtN0MxMS0xNSAxNy0zIDAgOVoiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc4IDQ0MCkiIGQ9Ik0wIDlDLTE3LTMtMTEtMTUgMC03QzExLTE1IDE3LTMgMCA5WiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDAgNTApIHNjYWxlKC43KSIgZD0iTTAgOUMtMTctMy0xMS0xNSAwLTdDMTEtMTUgMTctMyAwIDlaIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MCA1OTIpIHNjYWxlKC43KSIgZD0iTTAgOUMtMTctMy0xMS0xNSAwLTdDMTEtMTUgMTctMyAwIDlaIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwIDEwMCkiIGZpbGw9IiM3MDQ4RTgiPgo8cGF0aCBkPSJNMCAwIEMtMjAgLTI2IC01MiAtMTggLTQ2IDIgQy00MiAxOCAtMTYgMTIgMCAwWiIvPjxwYXRoIGQ9Ik0wIDAgQzIwIC0yNiA1MiAtMTggNDYgMiBDNDIgMTggMTYgMTIgMCAwWiIvPgo8cGF0aCBkPSJNLTMgNCBMLTI0IDQ2IEwtMTIgNDEgTC04IDU0IEw1IDZaIi8+PHBhdGggZD0iTTMgNCBMMjQgNDQgTDEyIDQwIEw5IDUyIEwtNCA2WiIvPgo8Y2lyY2xlIHI9IjEwIiBmaWxsPSIjNUYzREM0Ii8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwIDU0MCkiIGZpbGw9IiM3MDQ4RTgiPgo8cGF0aCBkPSJNMCAwIEMtMjAgLTI2IC01MiAtMTggLTQ2IDIgQy00MiAxOCAtMTYgMTIgMCAwWiIvPjxwYXRoIGQ9Ik0wIDAgQzIwIC0yNiA1MiAtMTggNDYgMiBDNDIgMTggMTYgMTIgMCAwWiIvPgo8cGF0aCBkPSJNLTMgNCBMLTI0IDQ2IEwtMTIgNDEgTC04IDU0IEw1IDZaIi8+PHBhdGggZD0iTTMgNCBMMjQgNDQgTDEyIDQwIEw5IDUyIEwtNCA2WiIvPgo8Y2lyY2xlIHI9IjEwIiBmaWxsPSIjNUYzREM0Ii8+CjwvZz4KPGcgZmlsbD0iI0YyQjcwNSI+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4IDE1MCkiIGQ9Ik0wIC0xOCBMNSAtNSBMMTggMCBMNSA1IEwwIDE4IEwtNSA1IEwtMTggMCBMLTUgLTVaIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MiAyNjApIHNjYWxlKC44KSIgZD0iTTAgLTE4IEw1IC01IEwxOCAwIEw1IDUgTDAgMTggTC01IDUgTC0xOCAwIEwtNSAtNVoiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcwIDQ4MCkiIGQ9Ik0wIC0xOCBMNSAtNSBMMTggMCBMNSA1IEwwIDE4IEwtNSA1IEwtMTggMCBMLTUgLTVaIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwIDQwMCkgc2NhbGUoLjcpIiBkPSJNMCAtMTggTDUgLTUgTDE4IDAgTDUgNSBMMCAxOCBMLTUgNSBMLTE4IDAgTC01IC01WiIvPgo8L2c+Cjwvc3ZnPg==" style="width: 100%; height: 100%; display: block; object-fit: contain; opacity: 1; transform: rotate(-8deg); isolation: isolate;"></div><div style="position: absolute; right: 128px; width: 980px; top: 280px; box-sizing: border-box;"><div style="display: flex; flex-direction: column; align-items: stretch; gap: 32px; width: 100%; height: 100%; opacity: 1; isolation: isolate;"><div style="font-family: Rubik, Arial, ui-sans-serif, system-ui, sans-serif; font-size: 36px; font-weight: 600; line-height: 1.2; color: rgb(247, 183, 201); margin: 0px; white-space: pre-wrap; overflow-wrap: break-word; text-wrap-style: pretty; text-align: right; min-width: 0px; min-height: 0px; flex-shrink: 0; overflow-y: visible;">‏סיימנו!‏</div><div role="heading" aria-level="1" style="font-family: Rubik, Arial, ui-sans-serif, system-ui, sans-serif; font-size: 112px; font-weight: 700; line-height: 1.05; color: rgb(255, 243, 230); margin: 0px; white-space: pre-wrap; overflow-wrap: break-word; text-wrap-style: pretty; text-align: right; min-width: 0px; min-height: 0px; flex-shrink: 0; overflow-y: visible;">‏המתנה מוכנה‏</div><div style="font-family: Rubik, Arial, ui-sans-serif, system-ui, sans-serif; font-size: 36px; font-weight: 400; line-height: 1.4; color: rgb(217, 204, 227); margin: 0px; white-space: pre-wrap; overflow-wrap: break-word; text-wrap-style: pretty; text-align: right; min-width: 0px; min-height: 0px; flex-shrink: 0; overflow-y: visible;">‏אפשר להכניס לתוכה סוכריות או הפתעה.‏</div></div></div></div></div></section>
 </main>
 <nav class="nav" aria-label="ניווט">
-<button id="prev" aria-label="השקף הקודם">&#8249;</button><span id="pg"></span><button id="next" aria-label="השקף הבא">&#8250;</button>
+<button id="prev" aria-label="השקף הקודם">&#8249;</button><span id="pg"></span><button id="next" aria-label="השקף הבא">&#8250;</button><button id="fs" aria-label="מסך מלא" title="מסך מלא (F)" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 <script>
 (function(){
@@ -596,8 +597,14 @@ loop(11,t=>{
     else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(cur-1)}
     else if(k==='Home'){e.preventDefault();go(0)}
     else if(k==='End'){e.preventDefault();go(n-1)}
-    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(root.requestFullscreen)root.requestFullscreen()}
+    else if(k==='f'||k==='F')toggleFs()
   });
+  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+  function toggleFs(){if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{var r=root.requestFullscreen||root.webkitRequestFullscreen;if(r)r.call(root)}}
+  var fb=document.getElementById('fs');
+  if(document.fullscreenEnabled||document.webkitFullscreenEnabled){fb.hidden=false;fb.onclick=function(){toggleFs();fb.blur()}}
+  function fsLabel(){fb.setAttribute('aria-label',fsEl()?'יציאה ממסך מלא':'מסך מלא')}
+  document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);
   document.getElementById('prev').onclick=function(){go(cur-1)};
   document.getElementById('next').onclick=function(){go(cur+1)};
   var x0=null,y0=0;
